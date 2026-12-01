@@ -5,8 +5,11 @@
 
 ## Reporting
 
-Email **sebastian.rousseau@gmail.com** with the subject
-`vrd security:` and a description of the issue. Do **not**
+Report a vulnerability privately through GitHub's private
+vulnerability reporting:
+<https://github.com/sebastienrousseau/vrd/security/advisories/new>.
+Alternatively, email **sebastian.rousseau@gmail.com** with the
+subject `vrd security:` and a description of the issue. Do **not**
 open a public GitHub issue for security vulnerabilities. PGP
 key on request.
 
