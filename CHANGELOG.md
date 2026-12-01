@@ -18,6 +18,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the five sites use them. Each is an equivalent rewrite (the chunk
   loops visit the same bytes in the same order over arrays with no
   remainder), so seeded output does not change.
+- CI measures coverage with tarpaulin's `llvm` engine
+  (`coverage-engine: llvm` on the shared `rust-ci.yml` call). The default
+  `ptrace` engine attributes lines through debug info, so a
+  dependency-only change could move the Codecov figure.
+- Every GitHub Action and reusable workflow is pinned to a full commit
+  SHA, the `sebastienrousseau/pipelines` workflows to v0.0.5, and the
+  `pkg/docker` base images to their index digests (Scorecard
+  Pinned-Dependencies).
+- Workflow tokens default to `contents: read`; only the CodeQL, Trivy
+  and Pages jobs get write scopes, `CODECOV_TOKEN` is passed by name
+  instead of `secrets: inherit`, and checkouts no longer persist
+  credentials (Scorecard Token-Permissions).
+- The Pages docs build no longer restores a cargo cache, so a cache
+  entry cannot reach the published site.
+- `SECURITY.md` is the single security policy (the generic
+  `.github/SECURITY.md` is removed) and names GitHub private
+  vulnerability reporting as the first channel.
+- The nightly CI job now runs on nightly (`RUSTUP_TOOLCHAIN`), not on
+  the stable toolchain `rust-toolchain.toml` pins.
+
+### Fixed
+
+- `pkg/docker` images build on Rust 1.89, the MSRV, instead of 1.85.
+- Moved `chacha20` off the yanked 0.10.0 to 0.10.2 (#129).
+- Moved the dev-only `rustix` dependency from 1.1.4 to 1.1.6
+  (RUSTSEC-2026-0486, unsound xattr functions).
+
+### Dependencies
+
+- `rand` 0.10.3 to 0.10.4 (#131).
+- `proptest` 1.11.0 to 1.12.0 and `serde_json` 1.0.151 to 1.0.154 (#127).
+- `ossf/scorecard-action` 2.4.4 to 2.5.0 (#128), then to 2.6.0 (#130).
 
 ## [0.0.14] - 2026-10-11
 
