@@ -18,6 +18,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Read-only by default; the jobs that need more ask for it below.
+permissions:
+  contents: read
+
 jobs:
   ci:
     name: Rust CI
@@ -33,15 +37,23 @@ jobs:
       # as impl headers and move the Codecov figure with no source
       # change. llvm (source-based) coverage does not.
       coverage-engine: llvm
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   security:
+    permissions:
+      contents: read
+      security-events: write    # CodeQL uploads its results
     uses: sebastienrousseau/pipelines/.github/workflows/security.yml@d9e242a6f109bf8441574952bc8b50b51d8b5fdf # v0.0.5
     with:
       language: rust
 
   docs:
     if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write              # deploy to GitHub Pages
+      id-token: write           # OIDC for actions/deploy-pages
     uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@d9e242a6f109bf8441574952bc8b50b51d8b5fdf # v0.0.5
     with:
       type: rust
