@@ -5,7 +5,7 @@
 # or libc - only the statically-linked binary.
 
 # ─── Build stage ───────────────────────────────────────────
-FROM rust:1.85-slim AS build
+FROM rust:1.89-slim AS build
 
 WORKDIR /src
 COPY . .

@@ -5,7 +5,7 @@
 # deployment (edge nodes, embedded gateways).
 
 # ─── Build stage ───────────────────────────────────────────
-FROM rust:1.85-alpine AS build
+FROM rust:1.89-alpine AS build
 
 RUN apk add --no-cache musl-dev
 WORKDIR /src
