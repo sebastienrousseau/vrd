@@ -5,7 +5,9 @@ All notable changes to `vrd` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.0.15] - Unreleased
+## [Unreleased]
+
+## [0.0.15] - 2026-12-01
 
 ### Changed
 
@@ -44,6 +46,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Moved `chacha20` off the yanked 0.10.0 to 0.10.2 (#129).
 - Moved the dev-only `rustix` dependency from 1.1.4 to 1.1.6
   (RUSTSEC-2026-0486, unsound xattr functions).
+
+### Documentation
+
+- The README badge row shows the OpenSSF Best Practices badge
+  (project 17357 on bestpractices.dev).
+- A root `LICENSE` file points to `LICENSE-APACHE` and `LICENSE-MIT`
+  (the licence texts are unchanged). bestpractices.dev only recognises
+  a licence file named `LICENSE` or `COPYING`, so `license_location`
+  could not be met without it.
+- Install snippets in the README, GETTING_STARTED, `doc/`, the
+  `nostd` example and the `pkg/` runbooks name 0.0.15, the version
+  this release publishes; `SECURITY.md`'s supported-versions table
+  lists 0.0.15 and 0.0.14.
+- `RELEASE-NOTES-v0.0.15.md` summarises this release.
 
 ### Dependencies
 
@@ -368,4 +384,9 @@ need to make a few small changes - see *Migration* below.
 
 `cargo audit` is now clean. The previously deferred `paste` / `libyml` / `serde_yml` advisories are gone - those crates are no longer in the dependency tree.
 
+[Unreleased]: https://github.com/sebastienrousseau/vrd/compare/v0.0.15...HEAD
+[0.0.15]: https://github.com/sebastienrousseau/vrd/compare/v0.0.14...v0.0.15
+[0.0.14]: https://github.com/sebastienrousseau/vrd/compare/v0.0.12...v0.0.14
+[0.0.12]: https://github.com/sebastienrousseau/vrd/compare/v0.0.11...v0.0.12
+[0.0.11]: https://github.com/sebastienrousseau/vrd/compare/v0.0.10...v0.0.11
 [0.0.10]: https://github.com/sebastienrousseau/vrd/releases/tag/v0.0.10

@@ -238,7 +238,7 @@ let bytes: Vec<u8> = rng.iter_bytes().take(1024).collect();
 With the `serde` feature:
 
 ```toml
-vrd = { version = "0.0.12", features = ["serde"] }
+vrd = { version = "0.0.15", features = ["serde"] }
 ```
 
 ```rust,ignore

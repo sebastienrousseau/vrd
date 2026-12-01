@@ -10,14 +10,14 @@ real signing pipeline activates when `release-binaries.yml` lands
 
 ## crates.io tarball (current)
 
-The crates.io tarball for `vrd v0.0.12` is signed by
+The crates.io tarball for `vrd v0.0.15` is signed by
 crates.io itself; the SHA256 is recorded in `Cargo.lock` for
 any project that depends on vrd.
 
 ```bash
 # Compare local sum against crates.io API:
-EXPECTED=$(curl -s https://crates.io/api/v1/crates/vrd/0.0.12 | jq -r '.version.checksum')
-LOCAL=$(shasum -a 256 ~/.cargo/registry/cache/index.crates.io-*/vrd-0.0.12.crate | cut -d' ' -f1)
+EXPECTED=$(curl -s https://crates.io/api/v1/crates/vrd/0.0.15 | jq -r '.version.checksum')
+LOCAL=$(shasum -a 256 ~/.cargo/registry/cache/index.crates.io-*/vrd-0.0.15.crate | cut -d' ' -f1)
 [ "$EXPECTED" = "$LOCAL" ] && echo "match" || echo "MISMATCH"
 ```
 
@@ -27,7 +27,7 @@ GitHub generates source tarballs automatically per tag. Verify
 against the published SHA256 in the release notes:
 
 ```bash
-VERSION=0.0.12
+VERSION=0.0.15
 gh release download "v${VERSION}" --repo sebastienrousseau/vrd \
     --pattern "*.tar.gz"
 shasum -a 256 "vrd-${VERSION}.tar.gz"
@@ -71,11 +71,11 @@ commit.
 ## Docker image (future - Phase 6)
 
 ```bash
-docker pull ghcr.io/sebastienrousseau/vrd:0.0.12
+docker pull ghcr.io/sebastienrousseau/vrd:0.0.15
 cosign verify \
     --certificate-identity-regexp 'https://github.com/sebastienrousseau/vrd/' \
     --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
-    ghcr.io/sebastienrousseau/vrd:0.0.12
+    ghcr.io/sebastienrousseau/vrd:0.0.15
 ```
 
 ## Reproducible builds (intent)

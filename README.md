@@ -20,6 +20,7 @@
   <a href="https://docs.rs/vrd"><img src="https://img.shields.io/badge/docs.rs-vrd-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs.rs" /></a>
   <a href="https://lib.rs/crates/vrd"><img src="https://img.shields.io/badge/lib.rs-vrd-orange.svg?style=for-the-badge" alt="lib.rs" /></a>
   <a href="https://api.securityscorecards.dev/projects/github.com/sebastienrousseau/vrd"><img src="https://api.securityscorecards.dev/projects/github.com/sebastienrousseau/vrd/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/projects/17357"><img src="https://www.bestpractices.dev/projects/17357/badge" alt="OpenSSF Best Practices" /></a>
 </p>
 
 ---
@@ -63,7 +64,7 @@ Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-vrd = "0.0.12"
+vrd = "0.0.15"
 ```
 
 Requires [Rust](https://rustup.rs/) 1.89.0 or later. Builds for macOS, Linux, Windows, `no_std` embedded targets (Cortex-M, `thumbv7em-none-eabihf`), and `wasm32-unknown-unknown` - all validated in CI.
@@ -164,8 +165,8 @@ Times measured through the `Random` facade on Apple Silicon. PCG32 is the fastes
 Disable defaults to ship into `no_std`:
 
 ```toml
-vrd = { version = "0.0.12", default-features = false }            # core only
-vrd = { version = "0.0.12", default-features = false, features = ["alloc"] }  # core + alloc
+vrd = { version = "0.0.15", default-features = false }            # core only
+vrd = { version = "0.0.15", default-features = false, features = ["alloc"] }  # core + alloc
 ```
 
 ---
@@ -214,7 +215,7 @@ For **security-sensitive** tokens (API keys, session IDs, password-reset links, 
 **Save and restore state** (with the `serde` feature):
 
 ```toml
-vrd = { version = "0.0.12", features = ["serde"] }
+vrd = { version = "0.0.15", features = ["serde"] }
 ```
 
 ```rust,ignore
@@ -258,7 +259,7 @@ Beyond Xoshiro256++ and MT19937's published academic pedigree, vrd ships a repro
 Low-discrepancy sequences for Monte Carlo integration, ray-tracing, and high-dimensional optimisation. Variance scales `O((log n)^d / n)` rather than `O(1/√n)` for a uniform PRNG. Behind the `quasirandom` feature:
 
 ```toml
-vrd = { version = "0.0.12", features = ["quasirandom"] }
+vrd = { version = "0.0.15", features = ["quasirandom"] }
 ```
 
 ```rust
@@ -421,7 +422,7 @@ rustflags = ["-C", "target-cpu=native"]
 **`simd` feature for bulk byte generation** - opts into SIMD-batched `fill_bytes` that holds K independent Xoshiro256++ states in vector registers (K = 2 on AArch64 NEON, K = 4 on x86_64 AVX2). ~2.2× faster on 1 KiB and ~3× on 16 KiB:
 
 ```toml
-vrd = { version = "0.0.12", features = ["simd"] }
+vrd = { version = "0.0.15", features = ["simd"] }
 ```
 
 The SIMD path produces a **different byte stream** than the scalar path for the same seed - see [`xoshiro_simd`](https://docs.rs/vrd/latest/vrd/xoshiro_simd/) for the contract. Reproducibility-sensitive code must stay on the scalar default.
@@ -499,8 +500,8 @@ For a given seed and method, vrd commits to bit-stable output across **patch** r
 - [`README.md`](README.md) - this file.
 - [`CHANGELOG.md`](CHANGELOG.md) - per-version diff.
 - [`BENCHMARKS.md`](BENCHMARKS.md) - full benchmark tables.
-- [`RELEASE-NOTES-v0.0.12.md`](RELEASE-NOTES-v0.0.12.md) - current release notes.
-- [`RELEASE-NOTES-v0.0.11.md`](RELEASE-NOTES-v0.0.11.md) - prior release.
+- [`RELEASE-NOTES-v0.0.15.md`](RELEASE-NOTES-v0.0.15.md) - current release notes.
+- [`RELEASE-NOTES-v0.0.12.md`](RELEASE-NOTES-v0.0.12.md) - prior release.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) - pre-submit checklist and PractRand install pointers.
 - [`docs.rs/vrd`](https://docs.rs/vrd) - full API documentation, every public method worked.
 
