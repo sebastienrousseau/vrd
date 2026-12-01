@@ -20,6 +20,7 @@
   <a href="https://docs.rs/vrd"><img src="https://img.shields.io/badge/docs.rs-vrd-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs.rs" /></a>
   <a href="https://lib.rs/crates/vrd"><img src="https://img.shields.io/badge/lib.rs-vrd-orange.svg?style=for-the-badge" alt="lib.rs" /></a>
   <a href="https://api.securityscorecards.dev/projects/github.com/sebastienrousseau/vrd"><img src="https://api.securityscorecards.dev/projects/github.com/sebastienrousseau/vrd/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/projects/17357"><img src="https://www.bestpractices.dev/projects/17357/badge" alt="OpenSSF Best Practices" /></a>
 </p>
 
 ---
