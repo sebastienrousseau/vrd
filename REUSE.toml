@@ -12,7 +12,7 @@ SPDX-FileCopyrightText = "2023-2026 vrd contributors"
 SPDX-License-Identifier = "Apache-2.0 OR MIT"
 
 [[annotations]]
-path = ["AUTHORS.md", "LICENSE-APACHE", "LICENSE-MIT"]
+path = ["AUTHORS.md", "LICENSE", "LICENSE-APACHE", "LICENSE-MIT"]
 SPDX-FileCopyrightText = "2023-2026 vrd contributors"
 SPDX-License-Identifier = "Apache-2.0 OR MIT"
 

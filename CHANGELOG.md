@@ -51,6 +51,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The README badge row shows the OpenSSF Best Practices badge
   (project 17357 on bestpractices.dev).
+- A root `LICENSE` file points to `LICENSE-APACHE` and `LICENSE-MIT`
+  (the licence texts are unchanged). bestpractices.dev only recognises
+  a licence file named `LICENSE` or `COPYING`, so `license_location`
+  could not be met without it.
 - Install snippets in the README, GETTING_STARTED, `doc/`, the
   `nostd` example and the `pkg/` runbooks name 0.0.15, the version
   this release publishes; `SECURITY.md`'s supported-versions table
