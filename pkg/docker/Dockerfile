@@ -5,7 +5,7 @@
 # or libc - only the statically-linked binary.
 
 # ─── Build stage ───────────────────────────────────────────
-FROM rust:1.85-slim AS build
+FROM rust:1.89-slim@sha256:8cffb8fe4e8a95cf0d6a2060375e5a28aff4c752155aa9f1f9193530769bdf66 AS build
 
 WORKDIR /src
 COPY . .
@@ -16,7 +16,7 @@ ENV CARGO_TERM_COLOR=always
 RUN cargo build --release --bin vrd
 
 # ─── Runtime stage (distroless) ────────────────────────────
-FROM gcr.io/distroless/cc-debian12:nonroot
+FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f
 
 LABEL org.opencontainers.image.source="https://github.com/sebastienrousseau/vrd"
 LABEL org.opencontainers.image.description="Lightweight, no_std-friendly random number generator for Rust - CLI demo"
