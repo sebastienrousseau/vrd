@@ -28,6 +28,11 @@ jobs:
       run-fmt: true
       run-audit: true
       run-coverage: true
+      # tarpaulin's default ptrace engine attributes lines through debug
+      # info, so a dependency-only change can start counting lines such
+      # as impl headers and move the Codecov figure with no source
+      # change. llvm (source-based) coverage does not.
+      coverage-engine: llvm
     secrets: inherit
 
   security:
