@@ -48,8 +48,8 @@ jobs:
         with:
           toolchain: stable
 
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # No cargo cache: this job builds what deploys to Pages, so it
+      # starts clean rather than restore a cache another run wrote.
 
       - name: cargo doc --no-deps --all-features
         env:
