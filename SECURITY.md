@@ -94,9 +94,9 @@ and receive no fixes.
 
 | Version | Status |
 | :-- | :-- |
-| 0.0.12 | ✓ supported |
-| 0.0.11 | ✓ supported (until 0.0.13 ships) |
-| 0.0.10 and earlier | ✗ end-of-life |
+| 0.0.15 | ✓ supported |
+| 0.0.14 | ✓ supported (until 0.0.16 ships) |
+| 0.0.13 and earlier | ✗ end-of-life |
 
 ## Compliance & supply chain
 
