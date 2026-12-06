@@ -11,8 +11,10 @@ you only need to refresh one channel.
 
 Before any publish:
 
-1. The crates.io publish has landed (`cargo publish` from
-   main on a clean tag). This is the source of truth for every
+1. The crates.io publish has landed. Pushing an annotated
+   `vX.Y.Z` tag runs `.github/workflows/release.yml`, which
+   publishes with crates.io Trusted Publishing; nobody runs
+   `cargo publish` by hand. This is the source of truth for every
    downstream channel.
 2. `pkg/*/`'s `__VERSION__` / `__SHA256__` / `__COMMIT__`
    placeholders have been rewritten to the actual tag values.
