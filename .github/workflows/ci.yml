@@ -49,15 +49,21 @@ jobs:
       language: rust
 
   docs:
-    if: github.ref == 'refs/heads/main'
+    # docs.yml's GitHub Pages job asks for pages and id-token write, and
+    # GitHub checks that at startup even though host: cloudflare skips
+    # the job; the repository default would grant write to everything.
     permissions:
       contents: read
-      pages: write              # deploy to GitHub Pages
-      id-token: write           # OIDC for actions/deploy-pages
-    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@d9e242a6f109bf8441574952bc8b50b51d8b5fdf # v0.0.5
+      actions: read
+      pages: write
+      id-token: write
+    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@main
     with:
       type: rust
       redirect-crate: vrd
+      host: cloudflare
+      domain: docs.vrdlib.com
+    secrets: inherit
 
   # WebAssembly check - confirms the no_std core compiles for the
   # browser/wasm runtime path. We test default-off and `alloc` only;
