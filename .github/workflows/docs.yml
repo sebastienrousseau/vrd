@@ -1,17 +1,7 @@
-# Builds the rustdoc bundle and deploys it to GitHub Pages.
-# Runs:
-#   * on every push to `main` (continuous rebuild - every merge
-#     refreshes https://doc.vrdlib.com),
-#   * not on releases: a release tags the merge commit main has
-#     already deployed, and the github-pages environment only
-#     accepts main (a tag-ref deploy is rejected, as v0.0.12 and
-#     v0.0.14 were),
-#   * on every pull request (build only - doesn't deploy; the
-#     job is the gate for broken intra-doc links).
-#
-# Pages must be configured to "Build and deployment → Source:
-# GitHub Actions" (see `gh api repos/.../pages -X PUT -f
-# build_type=workflow`).
+# Builds the rustdoc bundle with `-D warnings` on every push to main and
+# every pull request: the gate for broken intra-doc links and missing
+# docs. It deploys nothing; ci.yml's docs job publishes the API docs to
+# docs.vrdlib.com through the shared pipelines docs.yml.
 
 name: docs
 
@@ -23,14 +13,14 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  # PR / push: build cargo doc with `-D warnings`. Catches
+  # Build cargo doc with `-D warnings`. Catches
   # broken intra-doc links, missing-docs gaps (lib has
   # `#![deny(missing_docs)]`), and private-doc gaps via the
   # clippy::missing_docs_in_private_items lint.
@@ -47,53 +37,8 @@ jobs:
         with:
           toolchain: stable
 
-      # No cargo cache: this job builds what deploys to Pages, so it
-      # starts clean rather than restore a cache another run wrote.
-
       - name: cargo doc --no-deps --all-features
         env:
           RUSTDOCFLAGS: "-D warnings"
         run: cargo doc --no-deps --all-features
 
-      - name: Add landing redirect + custom domain CNAME
-        if: github.event_name == 'push'
-        run: |
-          # /vrd is rustdoc's per-crate index; the Pages root
-          # needs an HTML redirect into it.
-          cat > target/doc/index.html <<'EOF'
-          <!doctype html>
-          <html><head>
-            <meta charset="utf-8">
-            <meta http-equiv="refresh" content="0; url=vrd/index.html">
-            <link rel="canonical" href="vrd/index.html">
-            <title>vrd documentation</title>
-          </head><body>
-            <a href="vrd/index.html">vrd documentation →</a>
-          </body></html>
-          EOF
-          # Custom domain.
-          echo 'doc.vrdlib.com' > target/doc/CNAME
-
-      - name: Upload Pages artifact
-        if: github.event_name == 'push'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: target/doc
-
-  # Push to main: deploy the artifact to Pages.
-  # Skipped on PRs (no secrets, no production endpoint).
-  deploy:
-    name: Deploy to GitHub Pages
-    if: github.event_name == 'push'
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write          # write to Pages
-      id-token: write       # OIDC for `actions/deploy-pages`
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

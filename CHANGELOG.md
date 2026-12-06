@@ -15,6 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   long-lived registry token is stored or used, and it skips a version
   already on crates.io so a re-run is harmless.
 
+### Changed
+
+- **The API docs move to docs.vrdlib.com**, on Cloudflare Workers instead
+  of GitHub Pages, through the shared `docs.yml` with `host: cloudflare`.
+  `/` and `/vrd` answer with a 301 to `/vrd/index.html`, every
+  page gets security headers, a missing page gets a 404 status, and
+  doc.vrdlib.com answers with a 301 to the same path on docs.vrdlib.com.
+
 ## [0.0.15] - 2026-12-01
 
 ### Changed
