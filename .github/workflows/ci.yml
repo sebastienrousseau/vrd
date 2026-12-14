@@ -25,7 +25,7 @@ permissions:
 jobs:
   ci:
     name: Rust CI
-    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@d9e242a6f109bf8441574952bc8b50b51d8b5fdf # v0.0.5
+    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95b021cbafd22a583a78dde4a4 # v0.0.6
     with:
       rust-version: 'stable'
       run-clippy: true
@@ -44,7 +44,7 @@ jobs:
     permissions:
       contents: read
       security-events: write    # CodeQL uploads its results
-    uses: sebastienrousseau/pipelines/.github/workflows/security.yml@d9e242a6f109bf8441574952bc8b50b51d8b5fdf # v0.0.5
+    uses: sebastienrousseau/pipelines/.github/workflows/security.yml@b73a5af562ddcf95b021cbafd22a583a78dde4a4 # v0.0.6
     with:
       language: rust
 
