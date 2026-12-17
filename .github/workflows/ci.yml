@@ -25,7 +25,7 @@ permissions:
 jobs:
   ci:
     name: Rust CI
-    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95b021cbafd22a583a78dde4a4 # v0.0.6
+    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@bc5f32fbf640915cb3fb56a9cf907f308f80fcc6 # v0.0.8
     with:
       rust-version: 'stable'
       run-clippy: true
@@ -44,7 +44,7 @@ jobs:
     permissions:
       contents: read
       security-events: write    # CodeQL uploads its results
-    uses: sebastienrousseau/pipelines/.github/workflows/security.yml@b73a5af562ddcf95b021cbafd22a583a78dde4a4 # v0.0.6
+    uses: sebastienrousseau/pipelines/.github/workflows/security.yml@bc5f32fbf640915cb3fb56a9cf907f308f80fcc6 # v0.0.8
     with:
       language: rust
 
@@ -57,7 +57,7 @@ jobs:
       actions: read
       pages: write
       id-token: write
-    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@main
+    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@bc5f32fbf640915cb3fb56a9cf907f308f80fcc6 # v0.0.8
     with:
       type: rust
       redirect-crate: vrd

@@ -17,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The shared `rust-ci.yml`, `security.yml` and `docs.yml` are
+  pinned to pipelines v0.0.8** (`bc5f32f`) by full commit SHA with its
+  version comment. `rust-ci.yml` and `security.yml` move from `b73a5af`
+  (v0.0.6), whose callers' inputs are unchanged, and `docs.yml` from
+  `@main`, which clears the OpenSSF Scorecard Pinned-Dependencies
+  code-scanning alert on `.github/workflows/ci.yml`.
 - **The API docs move to docs.vrdlib.com**, on Cloudflare Workers instead
   of GitHub Pages, through the shared `docs.yml` with `host: cloudflare`.
   `/` and `/vrd` answer with a 301 to `/vrd/index.html`, every
