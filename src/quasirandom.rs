@@ -11,12 +11,12 @@
 //!
 //! Three constructions are shipped:
 //!
-//! - [`VanDerCorputSequence`](crate::quasirandom::VanDerCorputSequence)
+//! - [`VanDerCorputSequence`]
 //!   - 1-D, any prime base.
-//! - [`HaltonSequence`](crate::quasirandom::HaltonSequence)
+//! - [`HaltonSequence`]
 //!   - multi-dim, Van der Corput across the first primes. Supports
 //!   up to 32 dimensions.
-//! - [`SobolSequence`](crate::quasirandom::SobolSequence)
+//! - [`SobolSequence`]
 //!   - multi-dim, uses precomputed direction numbers. Supports up
 //!   to 6 dimensions out of the box; the Joe-Kuo D6 file would
 //!   extend this past 21 000.
