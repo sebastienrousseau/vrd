@@ -112,7 +112,7 @@ base64 = "0.22"
 
 # After
 [dependencies]
-vrd = { version = "0.0.15", features = ["crypto"] }
+vrd = { version = "0.0.16", features = ["crypto"] }
 ```
 
 The `crypto` feature pulls `rand_chacha` transitively; that's

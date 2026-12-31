@@ -7,6 +7,7 @@
 { lib
 , rustPlatform
 , fetchFromGitHub
+, installShellFiles
 }:
 
 rustPlatform.buildRustPackage rec {
@@ -21,6 +22,10 @@ rustPlatform.buildRustPackage rec {
   };
 
   cargoHash = "sha256-__CARGO_HASH__=";
+
+  nativeBuildInputs = [ installShellFiles ];
+
+  postInstall = "installManPage man/vrd.1";
 
   meta = with lib; {
     description = "Lightweight, no_std-friendly random number generator for Rust";

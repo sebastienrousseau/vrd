@@ -22,7 +22,7 @@ Before any publish:
    Until then it's manual:
 
    ```bash
-   VERSION=0.0.15
+   VERSION=0.0.16
    COMMIT=$(git rev-parse "v${VERSION}")
    SHA=$(curl -sL "https://crates.io/api/v1/crates/vrd/${VERSION}/download" \
          | shasum -a 256 | cut -d' ' -f1)
@@ -54,19 +54,19 @@ The future `homebrew-bump` CI job will automate steps 2–5 via
 
 ```bash
 # 1. Build both images:
-docker build -f pkg/docker/Dockerfile -t ghcr.io/sebastienrousseau/vrd:0.0.15 .
-docker build -f pkg/docker/Dockerfile.alpine -t ghcr.io/sebastienrousseau/vrd:0.0.15-alpine .
+docker build -f pkg/docker/Dockerfile -t ghcr.io/sebastienrousseau/vrd:0.0.16 .
+docker build -f pkg/docker/Dockerfile.alpine -t ghcr.io/sebastienrousseau/vrd:0.0.16-alpine .
 
 # 2. Tag the multi-arch manifest (use docker buildx for ARM64):
 docker buildx build \
     --platform linux/amd64,linux/arm64 \
     -f pkg/docker/Dockerfile \
-    -t ghcr.io/sebastienrousseau/vrd:0.0.15 \
+    -t ghcr.io/sebastienrousseau/vrd:0.0.16 \
     -t ghcr.io/sebastienrousseau/vrd:latest \
     --push .
 
 # 3. Smoke-test:
-docker run --rm ghcr.io/sebastienrousseau/vrd:0.0.15 --help
+docker run --rm ghcr.io/sebastienrousseau/vrd:0.0.16 --help
 ```
 
 The future `container-publish` CI job will use `docker buildx
@@ -83,7 +83,7 @@ nix build .#vrd             # local smoke build
 ./result/bin/vrd --help
 
 # 2. To publish, push the updated package.nix to main; the
-#    flake URL `github:sebastienrousseau/vrd?ref=v0.0.15` is
+#    flake URL `github:sebastienrousseau/vrd?ref=v0.0.16` is
 #    already addressable by users via `nix run` (no separate
 #    nixpkgs PR needed for the flake path).
 

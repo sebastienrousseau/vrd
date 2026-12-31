@@ -9,12 +9,46 @@
 //! vrd            # 1 random u32
 //! vrd 16         # 16 random u32s, one per line
 //! vrd 8 0xCAFE   # 8 random u32s, deterministically seeded with 0xCAFE
+//! vrd --help     # the arguments and options
 //! ```
+//!
+//! The manual page is `man/vrd.1`; `tests/test_man.rs` compares it with
+//! [`HELP`].
 
 use std::env;
 use std::io::{self, BufWriter, Write};
 
 use vrd::Random;
+
+/// What `vrd --help` prints.
+const HELP: &str = "\
+Print random 32-bit integers, one per line
+
+Usage: vrd [COUNT] [SEED]
+
+Arguments:
+  [COUNT]        How many numbers to print [default: 1]
+  [SEED]         Where the sequence starts; the same seed gives the same numbers
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+COUNT and SEED are decimal, or hexadecimal after 0x.
+The numbers are not fit for passwords or keys.
+";
+
+/// What `vrd --version` prints.
+const VERSION: &str = concat!("vrd ", env!("CARGO_PKG_VERSION"), "\n");
+
+/// The text that the first option among `args` asks for, if there is one.
+fn requested_text(args: &[String]) -> Option<&'static str> {
+    args.iter().find_map(|arg| match arg.as_str() {
+        "-h" | "--help" => Some(HELP),
+        "-V" | "--version" => Some(VERSION),
+        _ => None,
+    })
+}
 
 /// Parses an integer arg, supporting decimal and `0x`-prefixed hex.
 fn parse_int(arg: &str) -> Option<u64> {
@@ -30,6 +64,11 @@ pub fn run_cli(
     args: Vec<String>,
     writer: &mut impl Write,
 ) -> io::Result<()> {
+    if let Some(text) = requested_text(&args) {
+        writer.write_all(text.as_bytes())?;
+        return writer.flush();
+    }
+
     let count: usize =
         args.first().and_then(|a| parse_int(a)).unwrap_or(1) as usize;
 
@@ -134,6 +173,20 @@ mod tests {
         let out = String::from_utf8(buf.into_inner()).unwrap();
         // Default count when arg is unparseable.
         assert_eq!(out.lines().count(), 1);
+    }
+
+    #[test]
+    fn test_run_cli_options_print_their_text() {
+        for (arg, text) in [
+            ("-h", HELP),
+            ("--help", HELP),
+            ("-V", VERSION),
+            ("--version", VERSION),
+        ] {
+            let mut buf = Cursor::new(Vec::new());
+            run_cli(vec![arg.to_string()], &mut buf).unwrap();
+            assert_eq!(buf.into_inner(), text.as_bytes(), "{arg}");
+        }
     }
 
     #[test]
