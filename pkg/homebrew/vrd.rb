@@ -17,11 +17,12 @@ class Vrd < Formula
 
   def install
     system "cargo", "install", *std_cargo_args(path: ".")
+    man1.install "man/vrd.1"
   end
 
   test do
     # Smoke test the CLI demo binary.
     output = shell_output("#{bin}/vrd --help 2>&1", 0)
-    assert_match(/Versatile Random Distributions/i, output)
+    assert_match(/Usage: vrd/, output)
   end
 end

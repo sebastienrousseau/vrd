@@ -15,7 +15,7 @@ Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-vrd = "0.0.15"
+vrd = "0.0.16"
 ```
 
 Requires Rust 1.89.0 or later.

@@ -7,7 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.16]
+
 ### Added
+
+- **`vrd` has a manual page, `man vrd`.** It is written by hand in
+  `man/vrd.1`, because the program reads its own arguments, and a test
+  compares it with `vrd --help` both ways and runs its examples.
+- `vrd --help` (`-h`) and `vrd --version` (`-V`). Before, both printed a
+  random number. The Homebrew formula's test looks for the new text.
+- `make man`, `make install`, `make uninstall` (with `PREFIX` and
+  `DESTDIR`) and `make man-check`, which CI runs: it installs into an
+  empty folder and fails when the page is missing or `man` warns. The
+  Homebrew formula and the Nix package install the page too.
 
 - `.github/workflows/release.yml` publishes to crates.io when an
   annotated `vX.Y.Z` tag matching `Cargo.toml` is pushed. It
@@ -406,7 +418,8 @@ need to make a few small changes - see *Migration* below.
 
 `cargo audit` is now clean. The previously deferred `paste` / `libyml` / `serde_yml` advisories are gone - those crates are no longer in the dependency tree.
 
-[Unreleased]: https://github.com/sebastienrousseau/vrd/compare/v0.0.15...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/vrd/compare/v0.0.16...HEAD
+[0.0.16]: https://github.com/sebastienrousseau/vrd/compare/v0.0.15...v0.0.16
 [0.0.15]: https://github.com/sebastienrousseau/vrd/compare/v0.0.14...v0.0.15
 [0.0.14]: https://github.com/sebastienrousseau/vrd/compare/v0.0.12...v0.0.14
 [0.0.12]: https://github.com/sebastienrousseau/vrd/compare/v0.0.11...v0.0.12

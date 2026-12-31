@@ -17,6 +17,7 @@ include = [
     "/build.rs",
     "/Cargo.toml",
     "/examples/**",
+    "/man/**",
     "/README.md",
     "/src/**",
     "/tests/**"
@@ -27,7 +28,7 @@ name = "vrd"
 readme = "README.md"
 repository = "https://github.com/sebastienrousseau/vrd"
 rust-version = "1.89"
-version = "0.0.15"
+version = "0.0.16"
 
 [[bench]]
 name = "benchmark"

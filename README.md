@@ -64,7 +64,7 @@ Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-vrd = "0.0.15"
+vrd = "0.0.16"
 ```
 
 Requires [Rust](https://rustup.rs/) 1.89.0 or later. Builds for macOS, Linux, Windows, `no_std` embedded targets (Cortex-M, `thumbv7em-none-eabihf`), and `wasm32-unknown-unknown` - all validated in CI.
@@ -165,8 +165,8 @@ Times measured through the `Random` facade on Apple Silicon. PCG32 is the fastes
 Disable defaults to ship into `no_std`:
 
 ```toml
-vrd = { version = "0.0.15", default-features = false }            # core only
-vrd = { version = "0.0.15", default-features = false, features = ["alloc"] }  # core + alloc
+vrd = { version = "0.0.16", default-features = false }            # core only
+vrd = { version = "0.0.16", default-features = false, features = ["alloc"] }  # core + alloc
 ```
 
 ---
@@ -215,7 +215,7 @@ For **security-sensitive** tokens (API keys, session IDs, password-reset links, 
 **Save and restore state** (with the `serde` feature):
 
 ```toml
-vrd = { version = "0.0.15", features = ["serde"] }
+vrd = { version = "0.0.16", features = ["serde"] }
 ```
 
 ```rust,ignore
@@ -259,7 +259,7 @@ Beyond Xoshiro256++ and MT19937's published academic pedigree, vrd ships a repro
 Low-discrepancy sequences for Monte Carlo integration, ray-tracing, and high-dimensional optimisation. Variance scales `O((log n)^d / n)` rather than `O(1/√n)` for a uniform PRNG. Behind the `quasirandom` feature:
 
 ```toml
-vrd = { version = "0.0.15", features = ["quasirandom"] }
+vrd = { version = "0.0.16", features = ["quasirandom"] }
 ```
 
 ```rust
@@ -398,6 +398,7 @@ make                                                                 # check + c
 make test                                                            # cargo test --all-features
 make bench                                                           # cargo bench
 make doc                                                             # cargo doc --no-deps --all-features
+make install PREFIX="$HOME/.local"                                   # vrd and its manual page, man vrd
 make examples                                                        # run every example with [ok]/[fail]
 make crush                                                           # PractRand harness (needs RNG_test in PATH)
 make fuzz-quick                                                      # 60 s per fuzz target (cargo-fuzz)
@@ -422,7 +423,7 @@ rustflags = ["-C", "target-cpu=native"]
 **`simd` feature for bulk byte generation** - opts into SIMD-batched `fill_bytes` that holds K independent Xoshiro256++ states in vector registers (K = 2 on AArch64 NEON, K = 4 on x86_64 AVX2). ~2.2× faster on 1 KiB and ~3× on 16 KiB:
 
 ```toml
-vrd = { version = "0.0.15", features = ["simd"] }
+vrd = { version = "0.0.16", features = ["simd"] }
 ```
 
 The SIMD path produces a **different byte stream** than the scalar path for the same seed - see [`xoshiro_simd`](https://docs.rs/vrd/latest/vrd/xoshiro_simd/) for the contract. Reproducibility-sensitive code must stay on the scalar default.

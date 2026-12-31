@@ -8,6 +8,10 @@
 #   make fmt        - check formatting (cargo fmt --check)
 #   make deny       - run cargo-deny supply-chain checks
 #   make doc        - build documentation
+#   make man        - check the manual page against vrd --help
+#   make install    - install vrd and its manual page under PREFIX
+#   make uninstall  - remove what install put there
+#   make man-check  - install into an empty folder, check the page there
 #   make bench      - run criterion benchmarks
 #   make coverage   - generate tarpaulin report (HTML + Lcov)
 #   make coverage-gap - list files below the workspace threshold
@@ -26,7 +30,13 @@
 
 .PHONY: all check clippy test fmt deny doc bench coverage coverage-gap \
         notice sbom vendor msrv pgo crush \
-        fuzz-quick fuzz-deep examples wasm embedded clean
+        fuzz-quick fuzz-deep examples wasm embedded clean \
+        man install uninstall man-check
+
+PREFIX  ?= /usr/local
+BINDIR  ?= $(PREFIX)/bin
+MANDIR  ?= $(PREFIX)/share/man/man1
+INSTALL ?= install
 
 all: check clippy test
 
@@ -41,6 +51,24 @@ test:
 
 fmt:
 	cargo fmt --check
+
+# The page man/vrd.1 is written by hand, as vrd reads its own arguments.
+man:
+	cargo test --test test_man
+
+install:
+	cargo build --release --locked --bin vrd
+	$(INSTALL) -d "$(DESTDIR)$(BINDIR)" "$(DESTDIR)$(MANDIR)"
+	$(INSTALL) -m 755 target/release/vrd "$(DESTDIR)$(BINDIR)/vrd"
+	$(INSTALL) -m 644 man/vrd.1 "$(DESTDIR)$(MANDIR)/vrd.1"
+
+uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/vrd" "$(DESTDIR)$(MANDIR)/vrd.1"
+
+man-check:
+	rm -rf target/stage
+	$(MAKE) DESTDIR=target/stage PREFIX=/usr install
+	./scripts/check-man.sh target/stage/usr
 
 deny:
 	cargo deny check

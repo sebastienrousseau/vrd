@@ -1,0 +1,71 @@
+.\" SPDX-License-Identifier: Apache-2.0 OR MIT
+.\" Written by hand: vrd reads its own arguments. tests/test_man.rs compares
+.\" this page with the output of vrd --help and runs the examples.
+.TH VRD 1 2026-12-31 "vrd 0.0.16" "User Commands"
+.SH NAME
+vrd \- print random 32-bit integers
+.SH SYNOPSIS
+.B vrd
+.RI [ COUNT ]
+.RI [ SEED ]
+.br
+.B vrd
+.BR \-h | \-V
+.SH DESCRIPTION
+.B vrd
+prints unsigned random integers from 0 to 4294967295, one on each line.
+It uses the Xoshiro256++ generator of the vrd library for Rust.
+.PP
+The numbers are not fit for passwords, keys or other secrets.
+.SH ARGUMENTS
+.TP
+[COUNT]
+How many numbers to print.
+The default is 1.
+.TP
+[SEED]
+Where the sequence starts.
+The same seed gives the same numbers.
+Without a seed, each run gives different numbers.
+.PP
+Both are whole numbers in decimal, or in hexadecimal after
+.BR 0x .
+.B vrd
+treats an argument that it cannot read as if it were not there.
+It ignores anything after the second one.
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print a short help text and stop.
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print the version and stop.
+.SH EXIT STATUS
+.TP
+.B 0
+The numbers, the help text or the version were printed.
+.TP
+.B 1
+The output could not be written.
+.SH EXAMPLES
+Print one random number:
+.PP
+.EX
+$ vrd
+.EE
+.PP
+Print three numbers that are the same in each run:
+.PP
+.EX
+$ vrd 3 0xCAFE
+4222751189
+1218359669
+168966970
+.EE
+.SH REPORTING BUGS
+Report a bug at <https://github.com/sebastienrousseau/vrd/issues>.
+.SH SEE ALSO
+.BR random (4),
+.BR shuf (1)
+.PP
+The documentation of the library: <https://docs.rs/vrd>
